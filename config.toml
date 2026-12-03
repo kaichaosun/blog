@@ -1,5 +1,5 @@
 # Site settings
-baseurl = "https://kaichaosun.github.io/"
+baseurl = "https://readme.host/"
 defaultContentLanguage = "en"
 defaultContentLanguageInSubdir = false
 languageCode = "en-us"
