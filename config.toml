@@ -3,7 +3,7 @@ baseurl = "https://readme.host/"
 defaultContentLanguage = "en"
 defaultContentLanguageInSubdir = false
 languageCode = "en-us"
-title = "Whisperd"
+title = "Kaichao"
 theme = "hugo-cactus-theme"
 
 # Disable comments by leaving disqusShortname empty
@@ -76,14 +76,14 @@ paginate = 11
     languageName = "EN"
     weight = 1
     languageCode = "en-us"
-    title = "Whisperd"
+    title = "Kaichao"
     [languages.en.params]
       home = "Home"
   [languages.zh]
     languageName = "中文"
     weight = 2
     languageCode = "zh-CN"
-    title = "Whisperd"
+    title = "Kaichao"
     [languages.zh.params]
       home = "首页"
       description = "Kaichao 的个人博客"

@@ -1,4 +1,4 @@
-name: whisperd publish
+name: readme.host publish
 
 on:
   push:
