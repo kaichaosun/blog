@@ -25,7 +25,9 @@
 {{ range .AllTranslations }}
 <link rel="alternate" hreflang="{{ .Language.Lang }}" href="{{ .Permalink }}">
 {{ end }}
-<link rel="shortcut icon" href="{{ "images/favicon.ico" | absURL }}">
+<link rel="icon" type="image/svg+xml" href="{{ "images/favicon.svg" | absURL }}">
+<link rel="icon" href="{{ "images/favicon.ico" | absURL }}" sizes="any">
+<link rel="apple-touch-icon" href="{{ "images/apple-touch-icon.png" | absURL }}">
 <link rel="stylesheet" href="{{ "css/style.css" | absURL }}">
 <link rel="stylesheet" href="{{ "css/highlight.css" | absURL }}">
 {{ range .Site.Params.customCSS }}
