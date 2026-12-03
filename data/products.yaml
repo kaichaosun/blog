@@ -18,4 +18,14 @@
   url: https://keyring.so
   icon: /products/keyring.png
   category: Finance
+- name: Knock
+  description: Chat with blockchain wallet. Your address is your account — friends and family message free, and strangers pay a little crypto so spam never gets through.
+  url: https://knockchat.org/
+  icon: /products/knock.png
+  category: Social
+- name: 豆自由
+  description: Photo straight to a fuse-bead chart. Realistic, anime, cartoon, and more — upload a picture and get a pattern you can build from. Free to try.
+  url: https://douziyou.movedone.cn/
+  icon: /products/douziyou.png
+  category: Creative
 # Add as many as you want...
