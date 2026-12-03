@@ -29,7 +29,13 @@
 <link rel="stylesheet" href="{{ "css/style.css" | absURL }}">
 <link rel="stylesheet" href="{{ "css/highlight.css" | absURL }}">
 {{ range .Site.Params.customCSS }}
-<link rel="stylesheet" href="{{ . | absURL }}">
+{{- $v := "" -}}
+{{- with (printf "static/%s" .) -}}
+  {{- if fileExists . -}}
+    {{- $v = printf "?v=%s" (substr (readFile . | sha256) 0 8) -}}
+  {{- end -}}
+{{- end -}}
+<link rel="stylesheet" href="{{ . | absURL }}{{ $v }}">
 {{ end }}
 
 {{ if eq .Site.Params.iconFont "font-awesome" }}
