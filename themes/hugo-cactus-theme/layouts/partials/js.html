@@ -20,7 +20,7 @@
 <script src="{{ . | absURL }}"></script>
 {{ end }}
 
-{{ if and hugo.IsProduction .Site.Params.swaApi }}
+{{ if and (eq hugo.Environment "production") .Site.Params.swaApi }}
 <script>
 (function () {
   var api = {{ .Site.Params.swaApi }};
