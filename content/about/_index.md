@@ -3,6 +3,7 @@ date = "2017-09-30T15:35:37+02:00"
 title = "About"
 hidden = true
 [menu.main]
+  identifier = "about"
   weight = 30
 +++
 

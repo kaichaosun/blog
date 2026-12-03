@@ -174,7 +174,7 @@ If you are using docker edge to play with k8s, you could skip the section about 
 
 ### Use minikube
 
-[Minikube]((https://kubernetes.io/docs/tasks/tools/install-minikube/)) is a tool to run k8s locally. I have bad experience when using minikube.
+[Minikube](https://kubernetes.io/docs/tasks/tools/install-minikube/) is a tool to run k8s locally. I have bad experience when using minikube.
 
 Install minikube:
 ```

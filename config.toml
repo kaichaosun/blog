@@ -1,5 +1,7 @@
 # Site settings
 baseurl = "https://kaichaosun.github.io/"
+defaultContentLanguage = "en"
+defaultContentLanguageInSubdir = false
 languageCode = "en-us"
 title = "Whisperd"
 theme = "hugo-cactus-theme"
@@ -70,3 +72,24 @@ paginate = 11
 	isPlainText = false
 	notAlternative = false
 	permalinkable = true
+
+[languages]
+  [languages.en]
+    languageName = "EN"
+    weight = 1
+    languageCode = "en-us"
+    title = "Whisperd"
+    [languages.en.params]
+      home = "Home"
+  [languages.zh]
+    languageName = "中文"
+    weight = 2
+    languageCode = "zh-CN"
+    title = "Whisperd"
+    [languages.zh.params]
+      home = "首页"
+      description = "Kaichao 的个人博客"
+      bio = "热衷函数式编程与分布式账本。"
+      emailSubscription = "订阅"
+      newerPosts = "上一页"
+      olderPosts = "下一页"

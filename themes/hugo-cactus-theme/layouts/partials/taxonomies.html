@@ -1,7 +1,11 @@
+{{ $categories := .Site.Taxonomies.categories }}
+{{ if eq (len $categories) 0 }}
+    {{ $categories = site.Sites.First.Taxonomies.categories }}
+{{ end }}
 <div class="taxonomies">
     <ul>
-        {{ range $name, $items := .Site.Taxonomies.categories }}
-            <li><a href="{{ "categories/" | relLangURL }}{{ $name | urlize | lower }}">{{ .Page.Title }}</a></li>
+        {{ range $name, $items := $categories }}
+            <li><a href="{{ .Page.RelPermalink }}">{{ .Page.Title }}</a></li>
         {{ end }}
     </ul>
 </div>

@@ -1,10 +1,14 @@
 - name: rlt
   description: Local tunnel implementation in Rust. Expose a local API or web server to the public internet with a single command.
+  description_zh: 用 Rust 实现的本地内网穿透工具。一条命令即可将本地 API 或 Web 服务暴露到公网。
   url: https://github.com/kaichaosun/rlt
   icon: /apps/github.svg
   category: Networking
+  category_zh: 网络
 - name: swa
   description: Self-hosted website analytics with SQLite. Lightweight, privacy-friendly traffic insights you can run on your own server.
+  description_zh: 基于 SQLite 的自托管网站流量统计。轻量且注重隐私，轻松部署在自己的服务器上。
   url: https://github.com/kaichaosun/swa
   icon: /apps/github.svg
   category: Analytics
+  category_zh: 统计
