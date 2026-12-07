@@ -1,0 +1,22 @@
+{{/* Featured card strip on the home page.
+     Params: title, link (section path), items (data list), isZh */}}
+{{ $isZh := .isZh }}
+<section class="home-section">
+  <div class="home-section-head">
+    <h2>{{ .title }}</h2>
+    {{ with site.GetPage .link }}<a href="{{ .RelPermalink }}">{{ if $isZh }}查看全部 →{{ else }}View all →{{ end }}</a>{{ end }}
+  </div>
+  <div class="home-cards">
+    {{ range .items }}
+    {{ $name := cond $isZh (.name_zh | default .name) .name }}
+    {{ $desc := cond $isZh (.description_zh | default .description) .description }}
+    <a class="home-card" href="{{ .url }}" target="_blank" rel="noopener">
+      {{ if .icon }}<img src="{{ .icon }}" alt="{{ $name }} icon" loading="lazy">{{ end }}
+      <span class="home-card-text">
+        <strong>{{ $name }}</strong>
+        <span>{{ $desc }}</span>
+      </span>
+    </a>
+    {{ end }}
+  </div>
+</section>
