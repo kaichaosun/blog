@@ -1,23 +1,15 @@
-<script defer src="//ajax.googleapis.com/ajax/libs/jquery/2.1.1/jquery.min.js"></script>
-<script defer src="{{ "js/main.js" | absURL }}"></script>
-<script src="{{ "js/highlight.js" | absURL }}"></script>
-<script src="{{ "js/fix-toc.js" | absURL }}"></script>
-<!-- <script src="{{ "js/gulugulu.min.js" | absURL }}"></script> -->
-<script>hljs.initHighlightingOnLoad();</script>
-
-<!--<script async src="//pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"></script>-->
-<!--<script>-->
-  <!--(adsbygoogle = window.adsbygoogle || []).push({-->
-    <!--google_ad_client: "ca-pub-2513693433628672",-->
-    <!--enable_page_level_ads: true-->
-  <!--});-->
-<!--</script>-->
-<script data-ad-client="ca-pub-2513693433628672" async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"></script>
-
-<!-- <script async src="https://ym8p.net/main.js"></script> -->
+{{ if .IsPage }}
+<script defer src="{{ "js/highlight.js" | absURL }}"></script>
+<script defer src="{{ "js/fix-toc.js" | absURL }}"></script>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  if (window.hljs) hljs.initHighlighting();
+});
+</script>
+{{ end }}
 
 {{ range .Site.Params.customJS }}
-<script src="{{ . | absURL }}"></script>
+<script defer src="{{ . | absURL }}"></script>
 {{ end }}
 
 {{ if and (eq hugo.Environment "production") .Site.Params.swaApi }}

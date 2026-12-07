@@ -1,0 +1,13 @@
+<ul id="post-list">
+    {{ range where .Paginator.Pages "Section" "ne" "" }}
+        <li>
+            <a class="post-row" href="{{ .RelPermalink }}">
+                <span class="post-row-main">
+                    <span class="post-row-title">{{ .LinkTitle }}</span>
+                    {{ with .Description }}<span class="post-row-desc">{{ . | markdownify }}</span>{{ end }}
+                </span>
+                <aside class="dates">{{ .Date.Format "Jan 2 2006" }}</aside>
+            </a>
+        </li>
+    {{ end }}
+</ul>

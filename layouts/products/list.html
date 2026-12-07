@@ -1,0 +1,30 @@
+{{ define "main" }}
+<section id="main">
+    <div>
+        <h1 id="title">{{ .Title }}</h1>
+        {{ .Content }}
+
+        <!-- Cards Grid -->
+        {{ $isZh := eq .Site.Language.Lang "zh" }}
+        <div class="cards-grid products-grid">
+            {{ range site.Data.products }}
+            {{ $name := cond $isZh (.name_zh | default .name) .name }}
+            {{ $desc := cond $isZh (.description_zh | default .description) .description }}
+            {{ $cat  := cond $isZh (.category_zh | default .category) .category }}
+            <a class="app-card" href="{{ .url }}" target="_blank" rel="noopener">
+              <div class="app-card-inner">
+                {{ if .icon }}
+                <img src="{{ .icon }}" alt="{{ $name }} icon" class="app-icon" decoding="async">
+                {{ end }}
+                <h3>{{ $name }}</h3>
+                <p>{{ $desc }}</p>
+                {{ if $cat }}
+                <span class="category">{{ $cat }}</span>
+                {{ end }}
+              </div>
+            </a>
+            {{ end }}
+        </div>
+    </div>
+</section>
+{{ end }}

@@ -1,0 +1,56 @@
+<meta charset="utf-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+{{- if eq .Site.Language.Lang "en" }}
+{{- range .Translations }}
+  {{- if eq .Language.Lang "zh" }}
+<script>
+(function () {
+  try {
+    var pref = localStorage.getItem("lang_pref");
+    var isZh = (navigator.language || "").toLowerCase().indexOf("zh") === 0;
+    if (pref === "zh" || (!pref && isZh)) {
+      location.replace({{ .RelPermalink }} + location.search + location.hash);
+    }
+  } catch (e) {}
+})();
+</script>
+  {{- end }}
+{{- end }}
+{{- end }}
+{{ with .Site.Params.name }}<meta name="author" content="{{ . }}">{{ end }}
+{{ with .Site.Params.description }}<meta name="description" content="{{ . }}">{{ end }}
+{{ hugo.Generator }}
+<title>{{ if .IsHome }}{{ .Site.Title }}{{ else }}{{ .Title }} &middot; {{ .Site.Title }}{{ end }}</title>
+{{ range .AllTranslations }}
+<link rel="alternate" hreflang="{{ .Language.Lang }}" href="{{ .Permalink }}">
+{{ end }}
+<link rel="icon" type="image/svg+xml" href="{{ "images/favicon.svg" | absURL }}">
+<link rel="icon" href="{{ "images/favicon.ico" | absURL }}" sizes="any">
+<link rel="apple-touch-icon" href="{{ "images/apple-touch-icon.png" | absURL }}">
+<link rel="stylesheet" href="{{ "css/style.css" | absURL }}">
+{{ if .IsPage }}<link rel="stylesheet" href="{{ "css/highlight.css" | absURL }}">{{ end }}
+{{ range .Site.Params.customCSS }}
+{{- $v := "" -}}
+{{- with (printf "static/%s" .) -}}
+  {{- if fileExists . -}}
+    {{- $v = printf "?v=%s" (substr (readFile . | sha256) 0 8) -}}
+  {{- end -}}
+{{- end -}}
+<link rel="stylesheet" href="{{ . | absURL }}{{ $v }}">
+{{ end }}
+
+{{/* Font Awesome CDN removed: footer icons are inline SVGs (partials/social.html) */}}
+{{ if ne .Site.Params.iconFont "font-awesome" }}
+<link rel="stylesheet" href="{{ "css/monosocialiconsfont.css" | absURL }}">
+{{ end }}
+
+{{ if .Site.Params.enableRSS }}
+{{ with .OutputFormats.Get "RSS" }}
+  <link rel="alternate" type="application/rss+xml" href="{{ .Permalink }}" title="{{ $.Site.Title }}">
+{{ end }}
+{{ end }}
+
+{{ template "_internal/opengraph.html" . }}
+{{ template "_internal/schema.html" . }}
+{{ template "_internal/twitter_cards.html" . }}

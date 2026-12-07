@@ -1,0 +1,11 @@
+<div class="profile">
+    <section id="wrapper">
+        <header id="header">
+            <a href="{{ "about/" | relLangURL }}">
+                <img id="avatar" src="{{ "images/avatar.png" | absURL }}" srcset="{{ "images/avatar.png" | absURL }} 1x, {{ "images/avatar@2x.png" | absURL }} 2x" alt="{{ .Site.Params.name }}"/>
+            </a>
+            <h1>{{ .Site.Params.name }}</h1>
+            <h2>{{ .Site.Params.bio | markdownify }}</h2>
+        </header>
+    </section>
+</div>

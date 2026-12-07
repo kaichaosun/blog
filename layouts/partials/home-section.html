@@ -11,11 +11,13 @@
     {{ $name := cond $isZh (.name_zh | default .name) .name }}
     {{ $desc := cond $isZh (.description_zh | default .description) .description }}
     <a class="home-card" href="{{ .url }}" target="_blank" rel="noopener">
-      {{ if .icon }}<img src="{{ .icon }}" alt="{{ $name }} icon" loading="lazy">{{ end }}
-      <span class="home-card-text">
-        <strong>{{ $name }}</strong>
-        <span>{{ $desc }}</span>
-      </span>
+      <div class="home-card-inner">
+        {{ if .icon }}<img src="{{ .icon }}" alt="{{ $name }} icon" decoding="async">{{ end }}
+        <span class="home-card-text">
+          <strong>{{ $name }}</strong>
+          <span>{{ $desc }}</span>
+        </span>
+      </div>
     </a>
     {{ end }}
   </div>

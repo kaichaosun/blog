@@ -11,10 +11,10 @@
             {{ $name := cond $isZh (.name_zh | default .name) .name }}
             {{ $desc := cond $isZh (.description_zh | default .description) .description }}
             {{ $cat  := cond $isZh (.category_zh | default .category) .category }}
-            <div class="app-card" onclick="window.open('{{ .url }}', '_blank')">
+            <a class="app-card" href="{{ .url }}" target="_blank" rel="noopener">
               <div class="app-card-inner">
                 {{ if .icon }}
-                <img src="{{ .icon }}" alt="{{ $name }} icon" class="app-icon" loading="lazy">
+                <img src="{{ .icon }}" alt="{{ $name }} icon" class="app-icon" decoding="async">
                 {{ end }}
                 <h3>{{ $name }}</h3>
                 <p>{{ $desc }}</p>
@@ -22,7 +22,7 @@
                 <span class="category">{{ $cat }}</span>
                 {{ end }}
               </div>
-            </div>
+            </a>
             {{ end }}
         </div>
     </div>

@@ -28,6 +28,21 @@
 	{{ end }}
 
 	{{ if .Site.Params.enableEmailSubscription }}
-		<iframe src="https://kaichao.substack.com/embed" id="email-subscribe" width=100% height="320" style="border:1px solid #EEE; background:white; margin-top: 60px;" frameborder="0" scrolling="no"></iframe>
+		<iframe data-src="https://kaichao.substack.com/embed" id="email-subscribe" loading="lazy" width="100%" height="320" style="border:1px solid #EEE; background:white; margin-top: 60px;" frameborder="0" scrolling="no"></iframe>
+		<script>
+		(function () {
+			var f = document.getElementById("email-subscribe");
+			if (!f) return;
+			function load() { if (!f.src) f.src = f.dataset.src; }
+			if ("IntersectionObserver" in window) {
+				var io = new IntersectionObserver(function (entries) {
+					if (entries[0].isIntersecting) { load(); io.disconnect(); }
+				}, { rootMargin: "200px" });
+				io.observe(f);
+			} else {
+				window.addEventListener("load", load, { once: true });
+			}
+		})();
+		</script>
 	{{ end }}
 {{ end }}
